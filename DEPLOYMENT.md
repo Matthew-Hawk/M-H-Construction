@@ -1,26 +1,37 @@
-# Deployment status and next steps
+# Production deployment
 
-No production deployment has been performed. The exact Hostinger arrangement is unverified: the owner believes it is Business Web Hosting plus Website Builder and transferred the domain from GoDaddy.
+Published November 7, 2026 at https://www.mandhconstructionbcs.com/ using the connected Hostinger account. The owner explicitly approved publication and the domain handover after being informed of possible permanent loss of Builder backups and subdomains.
 
-## Current architecture
+## Hosting
 
-Astro static output in `dist/`; no runtime database or server-side form handling. Local preview is independent of the existing website. All preview routes are blocked from indexing.
+- Active Business plan: `hostinger_business_v3`, order `1008624215`.
+- Static Astro output from the current local source, including uncommitted launch changes.
+- Account: `u700836416`; document root: `/home/u700836416/domains/mandhconstructionbcs.com/public_html`.
+- Deployment target is saved in `.hostinger/site.json`.
+- Built output was uploaded as an archive with TUS and extracted using Hostinger's static archive deployment operation.
+- New website was verified on `yellowgreen-manatee-565096.hostingersite.com` before the production domain was attached through hPanel.
+- Former Builder site remains in the account at `m-h-construction-builder-sqhtzsm5nmsizw0h.hostingersite.com`. Historical backups were not verified after handover.
 
-## Verify before choosing a deployment path
+## Verification
 
-1. Read the exact Hostinger plan and identify whether the domain is attached to a Builder-managed website or ordinary web hosting.
-2. Confirm File Manager/public_html access and whether a separate staging website is available.
-3. Inventory current URLs; inspect DNS and business email dependencies without changing them.
-4. Export/back up the current website where supported and save a recovery copy. Confirm how it can be restored.
-5. Select a secure inquiry service, configure secrets outside source control, confirm email delivery and retention/deletion practices.
-6. Approve real content, privacy notice and launch configuration. Configure metadata, sitemap, redirects, and headers for the confirmed host.
+Astro check completed with zero errors or warnings; production build succeeded. All 14 HTML pages, sitemap.xml and robots.txt returned HTTP 200 over production HTTPS. The production homepage was verified in the browser with the new content. Local links and assets had no missing paths. HTTP redirects to HTTPS; both www and the root domain serve the website. Hostinger CDN may briefly show a browser-check page to new visitors.
 
-## Conditional static hosting deployment
+## Email DNS
 
-If ordinary static file hosting is confirmed, run `npm ci`, `npm run check`, `npm run build`, verify the output on staging, and upload the contents of `dist/` to the correct document root. This is a proposed path, not authorization to overwrite the Builder site. A Builder-managed website may require a different arrangement.
+Microsoft 365 MX was preserved. Hostinger removed the SPF TXT record during domain reassignment; the exact original record was restored and read back successfully:
 
-Obtain explicit launch authorization before any live domain, DNS, or document-root change. Preserve MX/SPF/DKIM/DMARC and other records. Verify HTTPS, routing, inquiry delivery, redirects, cache behavior, and crawl configuration after launch.
+- MX `@`: `0 mandhconstructionbcs-com.mail.protection.outlook.com.` (TTL 14400).
+- TXT `@`: `v=spf1 include:spf.protection.outlook.com -all` (TTL 14400).
+- No DKIM, DMARC or verification records were present in the pre-switch zone.
+- Pre-switch DNS snapshot: `141326514` (2026-04-23).
+- No configured Hostinger mailboxes were shown in hPanel before reassignment.
 
-## Rollback
+## Follow-up and redeployment
 
-Restore the verified backup of the former document root or Builder website through the confirmed Hostinger recovery workflow. If authorized DNS changes were made, restore only those changed records from the saved snapshot. Recheck HTTPS, business email, and the old contact route. Exact steps depend on the verified Hostinger setup.
+The form remains configured with the existing Formspree endpoint. End-to-end submission and inbox delivery were not tested during this deployment. Team portrait photography remains a visible placeholder.
+
+For updates, run `Start-Preview.ps1 -Mode check` and `Start-Preview.ps1 -Mode build`, then deploy the contents of dist to the saved target. Git pushes do not automatically publish this archive-deployed site. Retain a copy of the last known working dist archive before replacing the production files.
+
+## Recovery
+
+The old Builder website is retained at the temporary address above. Reassigning the production domain back to it requires a deliberate domain handover in hPanel. Preserve the Microsoft 365 MX and SPF records when making any future domain changes. The local deployment archive and verification screenshot are in the ignored qa/deployment directory.

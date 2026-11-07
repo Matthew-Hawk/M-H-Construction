@@ -1,6 +1,6 @@
 # M&H Construction website preview
 
-Local Astro + TypeScript build for the proposed M&H website. No production deployment or DNS changes have been made.
+Astro + TypeScript website, published on Hostinger at https://www.mandhconstructionbcs.com/ on November 7, 2026. See `DEPLOYMENT.md` for the hosting target and verification record.
 
 ## Run
 
@@ -26,17 +26,17 @@ If dependencies need reinstalling on this computer, run the installed npm CLI wi
 - Business details and service copy: `src/data/site.ts`.
 - Branding: `src/styles/tokens.css`; layout styles: `src/styles/global.css`.
 - Page copy: `src/pages/`; shared layout: `src/layouts/BaseLayout.astro`.
-- Blog articles: `src/content/journal/*.md`. Add a Markdown file with title, description, category, order, image (kitchen/bathroom), and takeaway frontmatter; it is included automatically in `/resources/` and gets its own URL. Use the existing files as a template. Article reading times and tables of contents are generated from the content. All current articles are drafts for owner review.
+- Blog articles: `src/content/journal/*.md`. Add a Markdown file with title, description, category, order, image (kitchen/bathroom), and takeaway frontmatter; it is included automatically in `/resources/` and gets its own URL. Use the existing files as a template. Article reading times and tables of contents are generated from the content. The owner approved the four current articles for publication on November 7, 2026.
 - Shared motion: `src/components/Motion.astro` and `src/styles/motion.css`. On page navigation, visible content elements fade individually in screen order from top to bottom, using 450 ms native opacity animations. Starts are spaced up to 65 ms apart, with the last start capped at 450 ms. Scrolling retains the separate 900 ms grouped opacity fades using IntersectionObserver. There is no entrance translation or zoom. Reduced-motion preferences and keyboard focus keep content immediately visible. An early bootstrap avoids a flash before sequencing; a CSS fallback exposes content if the enhancement script fails. No animation library or tracking is used.
 - Logos: `public/images/brand/` (copied from owner-supplied originals).
 - Project photographs: `src/assets/portfolio/`, selected from the owner-supplied Work Portfolio folder. Selections and original filenames are recorded in `docs/IMAGE_SOURCES.md`; shared photo data is in `src/data/portfolio.ts`.
 
 ## Preview behavior
 
-All nine pages have `noindex,nofollow`, and robots.txt disallows crawling. Project images use owner-supplied photographs. No testimonials, credentials, dates in business, or specific project claims have been invented.
+The site allows search engine crawling and generates canonical URLs and a sitemap for the configured production domain. Project images use owner-supplied photographs. No testimonials, credentials, dates in business, or specific project claims have been invented.
 
-The inquiry form prepares a mailto draft in the visitor's email app. It never transmits or stores form data through this website, and never claims that an email was delivered. No analytics, photo upload, booking, or marketing systems are enabled. Journal filtering runs locally in the browser without storing preferences.
+The inquiry form submits to the configured Formspree endpoint. Verify the recipient and test delivery and the Formspree dashboard before launch. No analytics, photo upload, booking, or marketing systems are enabled. Journal filtering runs locally in the browser without storing preferences.
 
-## Before launch
+## Production follow-up
 
-Read `BUILD_PLAN.md`, `DECISIONS.md`, and `DEPLOYMENT.md`. Business copy, team photography, secure lead processing, accurate privacy disclosures, hosting confirmation, and owner launch approval remain required. Remove preview banners and staging crawl blocks only after launch readiness is confirmed. Add production canonical URLs, sitemap, truthful structured data and the verified redirect map at that milestone.
+See `DEPLOYMENT.md` for publication details. End-to-end Formspree inbox delivery still needs verification, and the About page retains its team portrait placeholder.

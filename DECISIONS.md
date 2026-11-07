@@ -73,3 +73,8 @@ Owner authorized the evidence-informed design recommendations: larger small text
 ## GitHub save preference
 
 Owner authorizes committing and pushing all completed future project changes to Matthew-Hawk/M-H-Construction after appropriate verification. Ask only when a blocker or material decision requires owner input. Current branch is main. A GitHub push may trigger owner-configured hosting automation; no separate hosting or DNS changes are implied by this preference.
+
+
+## Journal approval — November 7, 2026
+
+- The owner reviewed and approved all four current journal articles for publication.
