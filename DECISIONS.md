@@ -78,3 +78,11 @@ Owner authorizes committing and pushing all completed future project changes to 
 ## Journal approval — November 7, 2026
 
 - The owner reviewed and approved all four current journal articles for publication.
+
+## Simplification — December 29, 2026
+
+- Owner approved trimming the site and moving routine updates to the existing Facebook page. The site went from 14 pages to 7.
+- Removed Our Process, Service Areas, and the Journal. The process steps and the most useful guide content now live on the kitchen and bathroom pages. This supersedes the November journal approval. Removed URLs redirect through `public/.htaccess`.
+- Replaced the AI-generated homepage hero (OpenAI metadata was present in the supplied `Hero.png`) with a real project photo, provisionally `Kitchen/20190313_090032.jpg`. The owner is choosing the final photo.
+- Added BBB facts, BBB and Facebook links, business structured data, and link-preview tags.
+- Still needed from the owner: work done in-house versus subcontracted, price ranges and timelines, insurance and warranty, a crew photo, reviews, and details for 3–4 projects.

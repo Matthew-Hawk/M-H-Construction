@@ -1,30 +1,21 @@
 ---
 import ProjectImage from './ProjectImage.astro';
 import Arrow from './Arrow.astro';
-import { services } from '../data/site';
-interface Props { service: typeof services[number]; compact?: boolean; }
-const { service, compact = false } = Astro.props;
+import type { services } from '../data/site';
+interface Props { service: typeof services[number]; }
+const { service } = Astro.props;
 const kitchen = service.short === 'Kitchens';
-const id = kitchen ? 'kitchen-projects' : 'bathroom-projects';
-const allPhotos = [service, ...service.photos];
-const photos = compact ? allPhotos : [service.portfolioHero, ...allPhotos.filter(photo => photo.image.src !== service.portfolioHero.image.src)];
 ---
-<article id={id} class:list={['project-story', { 'project-story-compact': compact }]}>
+<article id={kitchen ? 'kitchen-projects' : 'bathroom-projects'} class="project-story">
   <div class="project-visuals">
-    <ProjectImage src={photos[0].image} alt={photos[0].alt} class="project-main-image" sizes="(max-width: 720px) 100vw, 50vw" />
+    <ProjectImage src={service.hero.image} alt={service.hero.alt} class="project-main-image" sizes="(max-width: 720px) 100vw, 50vw" />
     <div class="project-details-images">
-      <ProjectImage src={photos[1].image} alt={photos[1].alt} class="project-detail-image" sizes="(max-width: 720px) 50vw, 25vw" />
-      {!compact && <ProjectImage src={photos[2].image} alt={photos[2].alt} class="project-detail-image" sizes="(max-width: 720px) 50vw, 25vw" />}
+      {service.photos.slice(0, 2).map(photo => <ProjectImage src={photo.image} alt={photo.alt} class="project-detail-image" sizes="(max-width: 720px) 50vw, 25vw" />)}
     </div>
   </div>
   <div class="project-story-copy">
-    <p class="eyebrow">{kitchen ? 'KITCHENS' : 'BATHROOMS'} · SELECTED WORK</p>
-    <h2>{kitchen ? 'A kitchen for gathering.' : 'A calmer everyday routine.'}</h2>
-    <p>{kitchen ? 'A look at M&H kitchens, from white cabinetry and contrasting countertops to green cabinets, patterned tile, and farmhouse sinks.' : 'A look at M&H bathrooms, from bright tub surrounds and glass showers to wood vanities and pale blue finishes.'}</p>
-    <dl class="project-story-facts">
-      <div><dt>In the photographs</dt><dd>{kitchen ? 'Cabinetry, countertops, backsplashes, and islands.' : 'A bathtub and shower surround, a wood vanity with a vessel sink, and a glass-enclosed tiled shower.'}</dd></div>
-      <div><dt>A closer look</dt><dd>{kitchen ? 'Different spaces, materials, and finishes from our kitchen portfolio.' : 'Different spaces, materials, and finishes from our bathroom portfolio.'}</dd></div>
-    </dl>
-    {compact && <a class="text-link" href="/our-work/#kitchen-projects">Explore Our Work <Arrow /></a>}
+    <h2>{service.short}</h2>
+    <p>{kitchen ? 'Green lower cabinets with a farmhouse sink, white cabinets with dark counters, and patterned tile behind light stone.' : 'Pale blue shiplap with a wood vanity and vessel sink, a glass-enclosed tiled shower, and a tub set in a tiled surround.'}</p>
+    <a class="text-link" href={`/${service.slug}/`}>{service.name} <Arrow /></a>
   </div>
 </article>

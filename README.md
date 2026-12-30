@@ -26,17 +26,19 @@ If dependencies need reinstalling on this computer, run the installed npm CLI wi
 - Business details and service copy: `src/data/site.ts`.
 - Branding: `src/styles/tokens.css`; layout styles: `src/styles/global.css`.
 - Page copy: `src/pages/`; shared layout: `src/layouts/BaseLayout.astro`.
-- Blog articles: `src/content/journal/*.md`. Add a Markdown file with title, description, category, order, image (kitchen/bathroom), and takeaway frontmatter; it is included automatically in `/resources/` and gets its own URL. Use the existing files as a template. Article reading times and tables of contents are generated from the content. The owner approved the four current articles for publication on November 7, 2026.
+- Redirects from removed pages: `public/.htaccess`. Add a line there whenever a published page is renamed or removed.
+- Homepage hero: replace `src/assets/home-hero.webp` with a real project photo, and update `public/images/social-preview.jpg` (1200 × 630) to match.
+- Structured data and link previews: `src/layouts/BaseLayout.astro`. Business facts, Facebook, and BBB links come from `src/data/site.ts`.
 - Shared motion: `src/components/Motion.astro` and `src/styles/motion.css`. On page navigation, visible content elements fade individually in screen order from top to bottom, using 450 ms native opacity animations. Starts are spaced up to 65 ms apart, with the last start capped at 450 ms. Scrolling retains the separate 900 ms grouped opacity fades using IntersectionObserver. There is no entrance translation or zoom. Reduced-motion preferences and keyboard focus keep content immediately visible. An early bootstrap avoids a flash before sequencing; a CSS fallback exposes content if the enhancement script fails. No animation library or tracking is used.
 - Logos: `public/images/brand/` (copied from owner-supplied originals).
 - Project photographs: `src/assets/portfolio/`, selected from the owner-supplied Work Portfolio folder. Selections and original filenames are recorded in `docs/IMAGE_SOURCES.md`; shared photo data is in `src/data/portfolio.ts`.
 
 ## Preview behavior
 
-The site allows search engine crawling and generates canonical URLs and a sitemap for the configured production domain. Project images use owner-supplied photographs. No testimonials, credentials, dates in business, or specific project claims have been invented.
+The site allows search engine crawling and generates canonical URLs and a sitemap for the configured production domain. Project images use owner-supplied photographs. The founding year, BBB accreditation, and A+ rating come from the BBB profile linked in `src/data/site.ts`. No testimonials, licenses, insurance, warranties, or project details have been invented.
 
-The inquiry form submits to the configured Formspree endpoint. Verify the recipient and test delivery and the Formspree dashboard before launch. No analytics, photo upload, booking, or marketing systems are enabled. Journal filtering runs locally in the browser without storing preferences.
+The inquiry form submits to the configured Formspree endpoint. Verify the recipient and test delivery and the Formspree dashboard before launch. No analytics, photo upload, booking, or marketing systems are enabled.
 
 ## Production follow-up
 
-See `DEPLOYMENT.md` for publication details. End-to-end Formspree inbox delivery still needs verification, and the About page retains its team portrait placeholder.
+See `DEPLOYMENT.md` for publication details. End-to-end Formspree inbox delivery still needs verification, and the About page uses a project photo until a crew photo is available.

@@ -1,24 +1,65 @@
 ---
 import '../styles/global.css';
 import '../styles/motion.css';
-import '../styles/journal.css';
 import '../styles/design.css';
 import Motion from '../components/Motion.astro';
 import Arrow from '../components/Arrow.astro';
-import { business } from '../data/site';
-interface Props { title: string; description: string; }
-const { title, description } = Astro.props;
+import { business, services } from '../data/site';
+interface Props { title: string; description: string; service?: string; }
+const { title, description, service } = Astro.props;
 const path = Astro.url.pathname;
-const links = [ ['/kitchen-remodeling/', 'Kitchens'], ['/bathroom-remodeling/', 'Bathrooms'], ['/our-work/', 'Our Work'], ['/resources/', 'Journal'], ['/about/', 'About'], ['/contact/', 'Contact'] ];
+const canonical = new URL(path, Astro.site).href;
+const fullTitle = `${title} | ${business.name}`;
+const socialImage = new URL('/images/social-preview.jpg', Astro.site).href;
+const businessId = new URL('/#business', Astro.site).href;
+const areaServed = [
+  { '@type': 'City', name: 'Bryan, Texas' },
+  { '@type': 'City', name: 'College Station, Texas' },
+  { '@type': 'AdministrativeArea', name: 'Brazos County, Texas' },
+];
+// Business facts for search engines. Keep these identical to the visible details and the Google, BBB, and Facebook listings.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'GeneralContractor',
+      '@id': businessId,
+      name: business.name,
+      url: new URL('/', Astro.site).href,
+      telephone: '+1-979-739-7486',
+      email: business.email,
+      image: socialImage,
+      logo: new URL('/images/brand/logo-navy.svg', Astro.site).href,
+      foundingDate: business.founded,
+      address: { '@type': 'PostalAddress', addressLocality: 'Bryan', addressRegion: 'TX', addressCountry: 'US' },
+      areaServed,
+      sameAs: [business.facebook, business.bbb],
+      makesOffer: services.map(item => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: item.name, url: new URL(`/${item.slug}/`, Astro.site).href } })),
+    },
+    ...(service ? [{ '@type': 'Service', name: service, serviceType: service, description, url: canonical, areaServed, provider: { '@id': businessId } }] : []),
+  ],
+};
+const links = [ ['/kitchen-remodeling/', 'Kitchens'], ['/bathroom-remodeling/', 'Bathrooms'], ['/our-work/', 'Our Work'], ['/about/', 'About'], ['/contact/', 'Contact'] ];
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | M&amp;H Construction</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kitchen with white shaker cabinets, dark countertops, and an island" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
     <meta name="theme-color" content="#000a27" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
@@ -35,7 +76,7 @@ const links = [ ['/kitchen-remodeling/', 'Kitchens'], ['/bathroom-remodeling/', 
         <a class="brand" href="/" aria-label="M&H Construction home"><img src="/images/brand/logo-navy.svg" width="262" height="44" alt="M&H Construction" /></a>
         <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false"><span>Menu</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.5" /></svg></button>
         <nav id="main-navigation" aria-label="Main navigation">
-          {links.map(([href, text]) => <a href={href} aria-current={path === href || (href === '/resources/' && path.startsWith(href)) ? 'page' : undefined}>{text}</a>)}
+          {links.map(([href, text]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{text}</a>)}
           <a class="button header-cta" href="/contact/">Discuss Your Project <Arrow /></a>
         </nav>
       </div>
@@ -43,12 +84,12 @@ const links = [ ['/kitchen-remodeling/', 'Kitchens'], ['/bathroom-remodeling/', 
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="site-footer">
       <div class="container footer-top">
-        <div class="footer-brand"><a href="/" aria-label="M&H Construction home"><img src="/images/brand/logo-navy.svg" width="262" height="44" alt="M&H Construction" /></a><p>Kitchen &amp; bathroom remodeling.<br />Built around you.</p></div>
-        <div><p class="eyebrow">EXPLORE</p><a href="/kitchen-remodeling/">Kitchens</a><a href="/bathroom-remodeling/">Bathrooms</a><a href="/our-work/">Our Work</a><a href="/about/">About M&amp;H</a></div>
-        <div><p class="eyebrow">A PERSONAL APPROACH</p><a href="/our-process/">Our Process</a><a href="/service-areas/">Service Areas</a><a href="/resources/">The Remodeling Journal</a><a href="/contact/">Discuss Your Project</a></div>
-        <div class="footer-contact"><p class="eyebrow">LET’S TALK</p><a href={business.phoneHref}>{business.phone}</a><a href={business.emailHref}>{business.email}</a><p>Serving Brazos County.<br />Projects beyond considered by scope.</p></div>
+        <div class="footer-brand"><a href="/" aria-label="M&H Construction home"><img src="/images/brand/logo-navy.svg" width="262" height="44" alt="M&H Construction" /></a><p>Kitchen and bathroom remodeling<br />in Bryan–College Station.</p></div>
+        <div><p class="footer-heading">Explore</p><a href="/kitchen-remodeling/">Kitchen Remodeling</a><a href="/bathroom-remodeling/">Bathroom Remodeling</a><a href="/our-work/">Our Work</a><a href="/about/">About</a><a href="/contact/">Contact</a></div>
+        <div><p class="footer-heading">Find us</p><a href={business.facebook}>Facebook</a><a href={business.bbb}>Better Business Bureau</a></div>
+        <div class="footer-contact"><p class="footer-heading">Contact</p><a href={business.phoneHref}>{business.phone}</a><a href={business.emailHref}>{business.email}</a><p>Serving Bryan, College Station, and Brazos County, Texas. We consider projects farther out based on their size.</p></div>
       </div>
-      <div class="container footer-bottom"><span>© {new Date().getUTCFullYear()} M&amp;H Construction</span><span>Bryan · College Station · Brazos County, Texas</span><a href="/privacy-policy/">Privacy information</a></div>
+      <div class="container footer-bottom"><span>© {new Date().getUTCFullYear()} M&amp;H Construction</span><a href="/privacy-policy/">Privacy policy</a></div>
     </footer>
     <script>
       const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');

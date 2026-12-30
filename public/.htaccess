@@ -1,0 +1,12 @@
+# Redirects for pages folded into the rest of the site, December 2026.
+RewriteEngine On
+
+# One canonical address: send the bare domain to www.
+RewriteCond %{HTTP_HOST} ^mandhconstructionbcs\.com$ [NC]
+RewriteRule ^(.*)$ https://www.mandhconstructionbcs.com/$1 [R=301,L]
+
+RewriteRule ^our-process/?$ /kitchen-remodeling/#process [R=301,NE,L]
+RewriteRule ^service-areas/?$ / [R=301,L]
+RewriteRule ^resources/bathroom-remodel-cost-factors/?$ /bathroom-remodeling/ [R=301,L]
+RewriteRule ^resources/.+$ /kitchen-remodeling/ [R=301,L]
+RewriteRule ^resources/?$ / [R=301,L]

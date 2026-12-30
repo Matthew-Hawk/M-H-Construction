@@ -32,6 +32,15 @@ The form remains configured with the existing Formspree endpoint. End-to-end sub
 
 For updates, run `Start-Preview.ps1 -Mode check` and `Start-Preview.ps1 -Mode build`, then deploy the contents of dist to the saved target. Git pushes do not automatically publish this archive-deployed site. Retain a copy of the last known working dist archive before replacing the production files.
 
+### December 29, 2026 changes: not yet deployed
+
+The simplified 7-page site is built and verified locally only. When deploying:
+
+1. Check public_html for an existing `.htaccess` first. If there is one, merge its rules with `dist/.htaccess` instead of overwriting it.
+2. Remove the old `our-process`, `service-areas`, and `resources` folders from public_html.
+3. Confirm the bare domain and each old URL return a 301 to the right page.
+4. Submit the sitemap in Google Search Console and send a test inquiry through the form.
+
 ## Recovery
 
 The old Builder website is retained at the temporary address above. Reassigning the production domain back to it requires a deliberate domain handover in hPanel. Preserve the Microsoft 365 MX and SPF records when making any future domain changes. The local deployment archive and verification screenshot are in the ignored qa/deployment directory.

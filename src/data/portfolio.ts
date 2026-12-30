@@ -10,6 +10,8 @@ import photo8 from '../assets/portfolio/edited-interior-living-room.webp';
 import photo9 from '../assets/portfolio/edited-exterior-pergola.webp';
 import photo10 from '../assets/portfolio/edited-exterior-deck.webp';
 import photo11 from '../assets/portfolio/edited-exterior-greenhouse.webp';
+import photo12 from '../assets/portfolio/kitchen-white-subway-tile.webp';
+import photo13 from '../assets/portfolio/bathroom-soaking-tub.webp';
 
 // Owner-supplied photographs, selected from Work Portfolio.
 export const portfolio = {
@@ -19,6 +21,8 @@ export const portfolio = {
   'edited-bathroom-blue': { image: photo3, alt: "Bathroom with blue walls, a white vanity, and a white bathtub and shower surround", category: "Bathrooms", source: "Edited_Bathroom/20240804_175112.jpg" },
   'edited-bathroom-shiplap': { image: photo4, alt: "Bathroom with pale blue shiplap, a wood vanity and vessel sink, and a glass shower", category: "Bathrooms", source: "Edited_Bathroom/20170803_162526.jpg" },
   'edited-bathroom-shower': { image: photo5, alt: "Glass-enclosed tiled shower with a mosaic accent border and a handheld showerhead", category: "Bathrooms", source: "Edited_Bathroom/FB_IMG_1449344810457.jpg" },
+  'kitchen-white-subway-tile': { image: photo12, alt: "White kitchen cabinets with a subway tile backsplash, a long countertop, and dark wood-look flooring", category: "Kitchen", source: "Kitchen/20191031_171149.jpg" },
+  'bathroom-soaking-tub': { image: photo13, alt: "White bathtub set in a tiled surround with a mosaic border and a handheld faucet", category: "Bathrooms", source: "Bathrrom/20171206_163236.jpg" },
   'edited-interior-fireplace': { image: photo6, alt: "Brick fireplace with white paneling, built-in cabinets, and wood shelves", category: "Interior", source: "Edited_Interior/20231219_151255.jpg" },
   'edited-interior-staircase': { image: photo7, alt: "Stair landing with wood handrail and horizontal cable railing", category: "Interior", source: "Edited_Interior/20190529_154226.jpg" },
   'edited-interior-living-room': { image: photo8, alt: "Open living space with wood-look flooring and recessed lighting", category: "Interior", source: "Edited_Interior/20251028_113623.jpg" },
